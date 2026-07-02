@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conte Certo - Soluções Inteligentes para o seu Estoque</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1C2025;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1C2025 0%, #131462 100%);
+            color: #FFFFFF;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(19, 20, 98, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 60px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #CDFFFF;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #131462 0%, #150963 100%);
+            color: #FFFFFF !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(19, 20, 98, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #1C2025 0%, #131462 100%);
+            color: #FFFFFF;
+            padding: 6rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #CDFFFF;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            color: #B0B0B0;
+        }
+
+        .btn-large {
+            background: linear-gradient(135deg, #131462 0%, #150963 100%);
+            color: #FFFFFF;
+            padding: 1rem 2.5rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin: 0.5rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(19, 20, 98, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #CDFFFF;
+            color: #CDFFFF;
+        }
+
+        .btn-secondary:hover {
+            background: #CDFFFF;
+            color: #1C2025;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #131462;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #B0B0B0;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: #FFFFFF;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 5px 20px rgba(28, 32, 37, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #131462;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(28, 32, 37, 0.2);
+        }
+
+        .service-card h3 {
+            color: #131462;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #1C2025;
+        }
+
+        /* Solutions */
+        .solutions {
+            background: #F8F9FA;
+        }
+
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .solution-item {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(28, 32, 37, 0.1);
+        }
+
+        .solution-number {
+            background: linear-gradient(135deg, #131462 0%, #150963 100%);
+            color: #FFFFFF;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .solution-item h3 {
+            color: #131462;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Problem Section */
+        .problem {
+            background: linear-gradient(135deg, #1C2025 0%, #131462 100%);
+            color: #FFFFFF;
+        }
+
+        .problem .section-title {
+            color: #CDFFFF;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-percentage {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #CDFFFF;
+            display: block;
+        }
+
+        /* Benefits */
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .benefit-icon {
+            background: linear-gradient(135deg, #131462 0%, #150963 100%);
+            color: #FFFFFF;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.5rem;
+        }
+
+        .benefit-item h3 {
+            color: #131462;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Results */
+        .results {
+            background: #F8F9FA;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .result-item {
+            background: #FFFFFF;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(28, 32, 37, 0.1);
+        }
+
+        .result-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #131462;
+            display: block;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background: linear-gradient(135deg, #1C2025 0%, #131462 100%);
+            color: #FFFFFF;
+        }
+
+        .testimonials .section-title {
+            color: #CDFFFF;
+        }
+
+        .testimonial-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #CDFFFF;
+            display: block;
+        }
+
+        /* Process */
+        .process-steps {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            padding: 2rem;
+            background: #FFFFFF;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(28, 32, 37, 0.1);
+        }
+
+        .step-number {
+            background: linear-gradient(135deg, #131462 0%, #150963 100%);
+            color: #FFFFFF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .step h3 {
+            color: #131462;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Coverage */
+        .coverage {
+            background: #F8F9FA;
+        }
+
+        .cities-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .city-tag {
+            background: linear-gradient(135deg, #131462 0%, #150963 100%);
+            color: #FFFFFF;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #1C2025 0%, #131462 100%);
+            color: #FFFFFF;
+            text-align: center;
+            padding: 5rem 0;
+        }
+
+        .cta h2 {
+            color: #CDFFFF;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-phone {
+            font-size: 2rem;
+            color: #CDFFFF;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        /* Footer */
+        footer {
+            background: #1C2025;
+            color: #FFFFFF;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #CDFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: #B0B0B0;
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: #CDFFFF;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #B0B0B0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .process-steps {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <img src="./assets/logoRound.png" alt="Conte Certo" class="logo">
+                <ul class="nav-links">
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#beneficios">Benefícios</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#como-funciona">Processo</a></li>
+                    <li><a href="#atuacao">Área de Atuação</a></li>
+                    <li><a href="https://wa.me/5592985371024" class="btn-primary">Solicitar Orçamento</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Contagem e Gestão de Estoque</h1>
+            <p>Soluções Inteligentes para o seu Estoque<br>
+            Uma força-tarefa especializada para analisar, auditar e garantir 100% de controle sobre os ativos da sua empresa. Profissionalismo e precisão direto na sua loja.</p>
+            <div>
+                <a href="https://wa.me/5592985371024" class="btn-large">Agendar Visita Agora</a>
+                <a href="#servicos" class="btn-large btn-secondary">Conhecer Soluções</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="servicos">
+        <div class="container">
+            <h2 class="section-title">Nossos Pilares</h2>
+            <p class="section-subtitle">Expertise em cada etapa do seu negócio<br>
+            Atuamos com tecnologia de ponta e equipe treinada para entregar resultados que transformam a gestão da sua empresa.</p>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Coleta Eletrônica</h3>
+                    <p>Contagem de estoque analisando a acuracidade entre o físico e o sistema. Utilização de coletores de dados de última geração para máxima precisão e agilidade.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Auditoria</h3>
+                    <p>Análise Evolutiva do fluxo de entrada e saída. Implementação de processos de controle rigorosos e treinamento completo da equipe responsável pelo estoque da sua loja.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Gestão</h3>
+                    <p>Book Infográfico Patrimonial - Registramos e etiquetamos de maneira detalhada todos os bens da empresa. Entregamos um relatório completo e visual para o controle do seu patrimônio físico.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section class="solutions">
+        <div class="container">
+            <h2 class="section-title">Soluções para o seu Estoque</h2>
+            <p class="section-subtitle">Da atualização do cadastro de produtos até a catalogação do patrimônio físico, tudo em um só lugar.</p>
+            
+            <div class="solutions-grid">
+                <div class="solution-item">
+                    <div class="solution-number">1</div>
+                    <h3>Cadastro de Produtos</h3>
+                    <p><strong>Banco de dados atualizado</strong></p>
+                    <p>Organize e padronize o cadastro de todos os seus itens com precisão e agilidade.</p>
+                    <p>Saiba mais</p>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-number">2</div>
+                    <h3>Inventário</h3>
+                    <p><strong>Acuracidade sob medida</strong></p>
+                    <p>Contagem física comparada ao sistema, com relatório detalhado de divergências.</p>
+                    <p>Saiba mais</p>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-number">3</div>
+                    <h3>Gestão</h3>
+                    <p><strong>Controle de processos e equipe</strong></p>
+                    <p>Implementação de processos, treinamento da equipe e análise do fluxo de estoque.</p>
+                    <p>Saiba mais</p>
+                </div>
+                <div class="solution-item">
+                    <div class="solution-number">4</div>
+                    <h3>Patrimônio</h3>
+                    <p><strong>Seus bens registrados</strong></p>
+                    <p>Catalogação e etiquetagem detalhada de todos os ativos físicos da empresa.</p>
+                    <p>Saiba mais</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 3rem;">
+                <a href="https://wa.me/5592985371024" class="btn-large">Solicitar Proposta</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="problem">
+        <div class="container">
+            <h2 class="section-title">Sua empresa perde dinheiro com estoque descontrolado</h2>
+            <p class="section-subtitle" style="color: #B0B0B0;">A maioria das empresas não sabe ao certo o que tem no estoque. Isso gera compras desnecessárias, perdas, furtos e ruptura de gôndola. A Conte Certo resolve isso com precisão e agilidade.</p>
+            
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-percentage">78%</span>
+                    <p>Compras desnecessárias</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-percentage">64%</span>
+                    <p>Perdas e vencimentos</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-percentage">51%</span>
+                    <p>Furtos não detectados</p>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-percentage">43%</span>
+                    <p>Ruptura de gôndola</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; color: #B0B0B0; font-size: 0.9rem;">* Percentual de empresas do varejo brasileiro afetadas por cada problema, segundo dados do setor.</p>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="https://wa.me/5592985371024" class="btn-large">Resolver Agora</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section id="beneficios">
+        <div class="container">
+            <h2 class="section-title">Por que fazer inventário?</h2>
+            <p class="section-subtitle">O controle total traz resultados reais<br>
+            A falta de controle de estoque é uma das maiores causas de prejuízo no varejo. Nossos serviços garantem que você saiba exatamente o que tem, onde está e quanto vale.</p>
+            
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div>
+                        <h3>Acuracidade Positiva</h3>
+                        <p>Informação do sistema idêntica ao físico.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div>
+                        <h3>Melhorar as Vendas</h3>
+                        <p>Evite ruptura de gôndola e garanta disponibilidade.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div>
+                        <h3>Redução de Perdas</h3>
+                        <p>Identificação rápida de furtos ou extravios.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div>
+                        <h3>Controle do Estoque</h3>
+                        <p>Gestão inteligente de compras e armazenagem.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">✓</div>
+                    <div>
+                        <h3>Redução de Custos</h3>
+                        <p>Otimização de capital parado em produtos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    <section class="results">
+        <div class="container">
+            <h2 class="section-title">Resultados após a Conte Certo</h2>
+            
+            <div class="results-grid">
+                <div class="result-item">
+                    <span class="result-value">99.9%</span>
+                    <p>Acuracidade do estoque</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-value">+30%</span>
+                    <p>Aumento nas vendas</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-value">-60%</span>
+                    <p>Redução de perdas</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-value">100%</span>
+                    <p>Controle do estoque</p>
+                </div>
+                <div class="result-item">
+                    <span class="result-value">-25%</span>
+                    <p>Redução de custos</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; color: #B0B0B0;">Média de resultados obtidos pelos nossos clientes nos primeiros 3 meses.</p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="depoimentos" class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Depoimentos</h2>
+            <p class="section-subtitle" style="color: #B0B0B0;">O que nossos clientes dizem</p>
+            
+            <div style="text-align: center; margin: 2rem 0;">
+                <p style="font-size: 1.5rem; color: #CDFFFF;"><strong>5.0</strong> no Google Meu Negócio</p>
+                <p style="color: #B0B0B0;">Avaliações reais de clientes verificados pelo Google</p>
+            </div>
+            
+            <div class="testimonial-stats">
+                <div>
+                    <span class="stat-number">5.0</span>
+                    <p>Nota no Google</p>
+                </div>
+                <div>
+                    <span class="stat-number">+5</span>
+                    <p>Estados Atendidos</p>
+                </div>
+                <div>
+                    <span class="stat-number">100%</span>
+                    <p>Clientes Satisfeitos</p>
+                </div>
+                <div>
+                    <span class="stat-number">+1.500</span>
+                    <p>Inventários Realizados</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Nossos Clientes</h2>
+            <p class="section-subtitle">Empresas que confiam na Conte Certo</p>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section id="como-funciona" class="solutions">
+        <div class="container">
+            <h2 class="section-title">Metodologia</h2>
+            <p class="section-subtitle">Como a Conte Certo opera<br>
+            Um processo estruturado, transparente e focado em entregar a realidade do seu negócio em tempo recorde.</p>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">01</div>
+                    <h3>Contato</h3>
+                    <p>Alinhamento das necessidades e escopo.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">02</div>
+                    <h3>Visita</h3>
+                    <p>Mapeamento técnico da estrutura física.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">03</div>
+                    <h3>Execução</h3>
+                    <p>Coleta eletrônica com equipe especializada.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">04</div>
+                    <h3>Relatório</h3>
+                    <p>Entrega de dados processados e auditados.</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">05</div>
+                    <h3>Resultado</h3>
+                    <p>Acuracidade, gestão e controle efetivo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Coverage Section -->
+    <section id="atuacao" class="coverage">
+        <div class="container">
+            <h2 class="section-title">Cobertura</h2>
+            <p class="section-subtitle">5 cidades<br>
+            Cobertura Regional<br>
+            Atendimento estratégico na Região Norte<br>
+            Com sede em Manaus, nossa logística permite atendimento rápido e eficiente nas principais capitais e polos comerciais da região amazônica.</p>
+            
+            <div class="cities-list">
+                <span class="city-tag">Manaus — AM</span>
+                <span class="city-tag">Porto Velho — RO</span>
+                <span class="city-tag">Belém — PA</span>
+                <span class="city-tag">Santarém — PA</span>
+                <span class="city-tag">Boa Vista — RR</span>
+            </div>
+            
+            <p style="text-align: center; color: #1C2025; margin-top: 2rem;">Sua empresa fica em outra região? Entre em contato para avaliarmos a viabilidade de atendimento para o seu projeto de inventário.</p>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Agende uma visita na sua loja</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 1rem;">Temos um orçamento sob medida para sua empresa. Descubra como podemos transformar a gestão do seu patrimônio.</p>
+            <p class="cta-phone">(92) 98537-1024</p>
+            <p style="color: #B0B0B0; margin-bottom: 2rem;">Sigilo absoluto de informações<br>Orçamento 100% gratuito</p>
+            <a href="https://wa.me/5592985371024" class="btn-large">Falar no WhatsApp</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <img src="./assets/logoRound.png" alt="Conte Certo" style="height: 60px; margin-bottom: 1rem;">
+                    <h3>CONTE CERTO</h3>
+                    <p style="color: #B0B0B0;">Soluções inteligentes e econômicas em contagem, auditoria e gestão de estoque para empresas que buscam precisão e resultados.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Navegação</h3>
+                    <ul>
+                        <li><a href="#servicos">Serviços</a></li>
+                        <li><a href="#beneficios">Benefícios</a></li>
+                        <li><a href="#como-funciona">Metodologia</a></li>
+                        <li><a href="#atuacao">Cobertura</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p style="color: #B0B0B0; line-height: 2;">
+                        Rua Guajará 410 A Redenção<br>
+                        Manaus, AM<br>
+                        (92) 98537-1024<br>
+                        simone@contecerto.com
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Conte Certo Serviços. Todos os direitos reservados.<br>www.contecerto.com</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
